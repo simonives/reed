@@ -2246,7 +2246,7 @@ wheels = [
 
 [[package]]
 name = "reed-rss"
-version = "0.6.5"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
