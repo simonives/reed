@@ -2,9 +2,7 @@
 
 [![Licence](https://img.shields.io/badge/Licence-AGPL_3.0-blue.svg)](https://github.com/simonives/reed/blob/main/LICENSE)
 ![Python Version](https://img.shields.io/badge/python-3.11+-blue.svg)
-[![CI Status](https://github.com/simonives/reed/actions/workflows/ci.yml/badge.svg)](https://github.com/simonives/reed/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-pre--release-orange.svg)
-
-> **BETA.** Reed is public and usable today, but pre-1.0.0. Expect breaking changes before the v1.0.0 tag. See [Roadmap to v1.0.0](#roadmap-to-v100) below for what's left.
+[![CI Status](https://github.com/simonives/reed/actions/workflows/ci.yml/badge.svg)](https://github.com/simonives/reed/actions/workflows/ci.yml) [![Release](https://img.shields.io/badge/release-v1.0.0-brightgreen.svg)](https://github.com/simonives/reed/releases)
 
 A self-hosted, open-source RSS reader with a graph-native data model, public REST API, and first-class MCP server.
 
@@ -20,7 +18,7 @@ Reed exists to fix that. Feeds, articles, authors, topics, and tags are nodes an
 
 ## Status
 
-Public beta, pre-1.0.0. Milestones M0 through M6 are complete: foundation, walking skeleton, usable reader, migration-ready, graph alive (topic extraction, similarity graph), full API and integrations (share sheet, export/import, topics API), and a 27-tool MCP server exposing the whole graph to AI clients over stdio and HTTP. See [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) for the live status, and the roadmap sections below for what's left before v1.0.0.
+**v1.0.0 released.** Milestones M0 through M7 are complete: foundation, walking skeleton, usable reader, migration-ready, graph alive (topic extraction, similarity graph), full API and integrations (share sheet, export/import, topics API), a 27-tool MCP server exposing the whole graph to AI clients over stdio and HTTP, fail-closed self-hosted auth, and hardened GitHub Releases with downloadable packages and CycloneDX SBOM. Download packages from [GitHub Releases](https://github.com/simonives/reed/releases) or see [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) for the milestone history.
 
 ## Design goals
 
@@ -63,15 +61,9 @@ docker compose up
 
 Either way, `REED_API_KEY` is required on startup (Reed fails closed if it is unset or blank; local development without auth requires explicitly setting `REED_ALLOW_INSECURE_NO_AUTH=true`). Reed v1.0.0 targets single-user self-hosting on a LAN, private overlay (such as Tailscale), or behind your own TLS reverse proxy. See [`.env.example`](.env.example) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup.
 
-## Roadmap to v1.0.0
+## Releases and Downloads
 
-What's left before the beta label comes off:
-
-- **Website:** live at [simonives.github.io/reed](https://simonives.github.io/reed/).
-- **Release pipeline:** hardened for GitHub-only distribution (least-privilege jobs, SHA-pinned Actions, tag/version verification, and runtime-only CycloneDX SBOM).
-- **Self-hosted auth:** fail-closed `REED_API_KEY` enforcement on startup and per-request, with explicit `REED_ALLOW_INSECURE_NO_AUTH=true` opt-in for local dev (one-click public cloud targets retired from v1.0.0).
-
-Track live progress in [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) and the repository's Issues and Milestones.
+Download built Python packages (`.whl` and `.tar.gz`), source archives, and the runtime CycloneDX SBOM directly from [GitHub Releases](https://github.com/simonives/reed/releases). Project landing page: [simonives.github.io/reed](https://simonives.github.io/reed/).
 
 ## Roadmap after v1.0.0
 

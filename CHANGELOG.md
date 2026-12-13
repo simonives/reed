@@ -11,6 +11,24 @@ Reed uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+First stable release. Completes Milestone M7 (v1.0.0 launch) with GitHub-only distribution (GitHub Releases with built wheel/sdist packages, source archive, and runtime-only CycloneDX SBOM) and fail-closed self-hosted authentication.
+
+### Security
+- Reed now fails closed on startup if `REED_API_KEY` is unset or blank, and both the REST API (`api/deps.py`) and MCP HTTP middleware (`mcp_server.py`) reject requests with HTTP `503` as defence-in-depth (#242, #384). Local development without auth requires explicitly setting `REED_ALLOW_INSECURE_NO_AUTH=true`.
+- Hardened `.github/workflows/release.yml` into least-privilege `build` (`contents: read`) and tag-only `publish` (`contents: write`) jobs, with all GitHub Actions pinned to full 40-character commit SHAs (#253, #254, #383).
+- Upgraded `vue` to `3.5.47` (clearing the `@vue/server-renderer` XSS advisory), `dompurify` to `3.5.0`, `cross-spawn` to `7.1.2`, and `lxml-html-clean` to `0.4.7`.
+
+### Changed
+- Retired one-click public cloud deployment targets (Railway, Render, Fly.io) from v1.0.0 scope; v1.0.0 targets single-user self-hosting on a LAN, private overlay (such as Tailscale), or behind a user-managed TLS reverse proxy (#242, #384).
+- Scoped v1.0.0 distribution to GitHub Releases (`uv`-first from source or downloadable wheel/sdist archives, with `Dockerfile` and `docker-compose.yml` for optional local container builds); automated GHCR publishing retired and PyPI deferred to post-v1.0.0 (#269, #383).
+- Switched `.github/dependabot.yml` Python updates from `pip` to `uv` and bumped `httpx` to `0.29.0` (verified against the pinned SSRF transport), `trafilatura` to `2.4.0`, `feedparser` to `6.0.14`, `python-multipart` to `0.0.34`, `pytest-asyncio` to `1.5.0`, and `ruff` to `0.17.6`.
+
+### Fixed
+- Release pipeline now verifies the pushed `v*.*.*` tag matches `pyproject.toml`, generates a runtime-only CycloneDX SBOM from `uv export --frozen --no-dev` (zero leaked dev tools), and uploads the release bundle artifact on dry runs (#250, #251, #252, #383).
+- Verified live `SIMILAR_TO` edge population under the topic-dominance cap (#248).
+
 ## [0.6.5] - 2026-11-18
 
 Follow-up to 0.6.4 (which was deployed but never tagged). Live memory on the reference instance, which was reaching the 2 GB cap and being killed about every 8 hours, held at about 290 MB over the first 2 hours after this build, with no restarts. Findings and measurements are in #335, #326 and #355.

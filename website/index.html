@@ -15,7 +15,7 @@
     </button>
 
     <header class="hero">
-      <div class="wordmark">Reed<span class="beta">BETA</span></div>
+      <div class="wordmark">Reed<span class="beta">v1.0.0</span></div>
       <h1>Your feeds.<br>Your graph.<br>Your data.</h1>
       <p class="tagline">
         A self-hosted, open-source RSS reader with a graph-native data model,
@@ -68,20 +68,21 @@
 
     <section id="install" class="install">
       <h2>Self-hosting</h2>
-      <p>Run it from source:</p>
+      <p>Run it from source with <code>uv</code>:</p>
       <pre><code>git clone https://github.com/simonives/reed
 cd reed
-pip install -e .
-reed serve</code></pre>
-      <p>Or with Docker:</p>
+uv sync --frozen
+cp .env.example .env   # set REED_API_KEY
+uv run --frozen reed serve</code></pre>
+      <p>Or build locally with Docker Compose:</p>
       <pre><code>git clone https://github.com/simonives/reed
 cd reed
-cp .env.example .env   # add your REED_API_KEY
-docker compose up</code></pre>
+cp .env.example .env   # set REED_API_KEY
+docker compose up --build</code></pre>
       <p class="note">
-        Public beta, pre-1.0.0. See the
-        <a href="https://github.com/simonives/reed#roadmap-to-v100">roadmap to v1.0.0</a>
-        for what's left.
+        v1.0.0 is available on
+        <a href="https://github.com/simonives/reed/releases">GitHub Releases</a>
+        with downloadable packages and a CycloneDX SBOM.
       </p>
     </section>
 
