@@ -82,7 +82,7 @@ jobs:
           SAFE_REF: ${{ steps.ref.outputs.safe }}
         run: |
           uv export --frozen --no-dev --no-emit-project --quiet -o requirements.prod.txt
-          uvx --from cyclonedx-bom cyclonedx-py requirements requirements.prod.txt \
+          uv run --frozen cyclonedx-py requirements requirements.prod.txt \
             --output-format JSON \
             --output-file "reed-${SAFE_REF}-sbom.json"
           rm -f requirements.prod.txt
