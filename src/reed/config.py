@@ -14,6 +14,9 @@ if TYPE_CHECKING:
 
 class Settings(BaseSettings):
     api_key: str = ""
+    # Opt-in escape hatch for local development without REED_API_KEY.
+    # Leave false in all real deployments so an unset key fails closed (#242).
+    allow_insecure_no_auth: bool = False
     data_path: str = "/data/reed.kuzu"
     frontend_path: str = "/app/frontend/dist"
     poll_default_interval: int = 60  # minutes

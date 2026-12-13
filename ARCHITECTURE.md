@@ -156,11 +156,11 @@ docker compose up
 
 The Kuzu database file lives in the mounted `./data` volume and persists across container restarts and upgrades. Pre-built registry images are not published for v1.0.0; build locally from the included `Dockerfile`.
 
-### One-click cloud targets
+### Network exposure and auth
 
-The Docker image deploys without modification to Railway, Render, Fly.io, and any platform supporting Docker. A `fly.toml` and `render.yaml` will be provided in the repository.
+Reed v1.0.0 is designed for single-user self-hosting on a LAN, over a private overlay network (such as Tailscale), or behind a user-managed TLS reverse proxy. One-click public cloud deployment targets (Railway, Render, Fly.io) are retired from v1.0.0 scope.
 
-**Not yet ready for public-internet deployment.** Reed's auth model — a single static `X-API-Key`, with an empty key silently allowing open access — was designed for a LAN-bound, self-hosted threat model, not one where the instance is reachable from the public internet. Before recommending or supporting a public cloud deployment, this needs: a hard failure (not silent open access) on a misconfigured or missing key, rate-limiting/brute-force protection, documented TLS/HTTPS requirements, and a DNS-rebinding review for the internet-exposed case. Tracked as an open item ahead of any public-cloud-hosting guidance; see `docs/roadmap/open-decisions.md`.
+Auth fails closed by default: Reed refuses to start (and both the REST API and MCP HTTP middleware reject requests with HTTP 503) if `REED_API_KEY` is unset or blank. Local development without a key requires an explicit opt-in (`REED_ALLOW_INSECURE_NO_AUTH=true`), which logs a startup warning.
 
 ---
 
