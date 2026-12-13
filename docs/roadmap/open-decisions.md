@@ -151,15 +151,15 @@ Resolved items are removed from this list and captured in the relevant design or
 
 ---
 
-## Visual design uplift — beautiful, simple UI
+## Visual design uplift — beautiful, simple UI (v2.0.0 / M8)
 
-**Question:** Should Reed get a dedicated visual design pass, moving from "practical" to "beautiful and simple" — comparable to Feedly's polish — rather than the current functional-but-plain M2 baseline?
+**Question:** How should Reed evolve from its functional M2 baseline into a world-class, simple, accessible web GUI that also surfaces its graph capabilities natively?
 
-**Affects:** Web UI styling layer only (three-pane layout, item list, reading pane); no schema, API, or MCP surface changes implied. Likely touches the CSS variable/theme system from M2 (`Settings — Appearance`) as the mechanism, not a rebuild.
+**Affects:** Web UI styling, layout, and interaction layer (three-pane reading experience, graph-native discovery panels, light/dark themes, keyboard workflows); minor API filter additions where needed (for example `has_note` for #297).
 
-**Context:** Raised by Simon (17 Aug 2026). M2 shipped a complete functional reading experience (three-pane layout, dark mode, CSS variable customisation) but no dedicated aesthetic/engagement pass — it works well but doesn't feel engaging or beautiful the way Feedly does.
+**Context:** Raised by Simon (17 Aug 2026) and formally promoted on 13 Dec 2026 (post-v1.0.0 launch) as the **primary deliverable for v2.0.0 (`M8 - v2.0.0: World-Class GUI`)**. Stage 1 of the Material Design 3 Papyrus/Nile token foundation landed in PR #281; accumulated UI/UX and accessibility items (#282 to #285, #289, #291 to #297) are cross-referenced in epic issue [#386](https://github.com/simonives/reed/issues/386).
 
-**Recommendation pending:** Not scoped to a milestone yet. Candidate for a post-v1.0.0 design pass — needs its own `/brainstorming` session to define what "beautiful and simple, like Feedly" means concretely (layout density, typography, colour system, motion/micro-interactions) before any implementation work starts.
+**Status:** Scoped to **M8 (v2.0.0)** as the next major milestone ([Milestone #11](https://github.com/simonives/reed/milestone/11), [#386](https://github.com/simonives/reed/issues/386)). Implementation has not started; requires a dedicated `/brainstorming` design pass (information architecture, visual system, graph UI surfaces, WCAG 2.2 Level AA verification, and staged delivery plan) before any code is written.
 
 **Reference material:** two Feedly UI screenshots (list view, reading pane) captured 18 Jul 2026, kept at `docs/design/reference-not-committed/` (gitignored, third-party UI, not for the repo) and mirrored in the vault at `Projects/Side Projects/Reed/Design Reference/`.
 

@@ -67,9 +67,15 @@ Download built Python packages (`.whl` and `.tar.gz`), source archives, and the 
 
 ## Roadmap after v1.0.0
 
-Ideas already scoped for consideration after the initial release. None are commitments yet.
+### Next major milestone: v2.0.0 (World-Class GUI)
 
-- **PyPI distribution (`reed-rss`):** revisit publishing to PyPI after v1.0.0 if external demand warrants it.
+With v1.0.0 delivering a complete headless, REST API, and MCP foundation, **M8 / v2.0.0** focuses on elevating the web GUI into a world-class, WCAG 2.2 Level AA accessible, graph-native reading experience (tracked in [Milestone #11](https://github.com/simonives/reed/milestone/11) and [#386](https://github.com/simonives/reed/issues/386)).
+
+### Longer-term ideas (not yet scoped)
+
+Ideas already captured for consideration beyond v2.0.0. None are commitments yet.
+
+- **PyPI distribution (`reed-rss`):** revisit publishing to PyPI if external demand warrants it.
 
 - **User-maintained watch lists:** a standing set of topics or descriptions of interest that flags new incoming items matching those concerns, independent of which feed or topic-extraction path they arrived through.
 - **Saved graph traversal views:** named, reusable graph queries beyond the current ad hoc traversal tools.
