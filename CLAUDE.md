@@ -12,74 +12,13 @@ See [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) for milestone def
 
 All architecture decisions are documented in `ARCHITECTURE.md`. Read it before making any structural suggestions or changes.
 
-Locked-in decisions:
-- **Language:** Python throughout (API, MCP server, poller, graph service)
-- **Database:** Kuzu (embedded graph DB — no server process)
-- **REST framework:** FastAPI
-- **MCP server:** FastMCP
-- **Auth:** Single API key via `X-API-Key` header
-- **Packaging:** Docker Compose + GitHub source; image on GHCR
-- **User model:** Single-user, self-hosted only
+Locked-in decisions (language, database, REST and MCP frameworks, auth, packaging, user model) are listed in `ARCHITECTURE.md`.
 
 **The single seam rule:** `graph.py` is the only module that imports or calls Kuzu. The API routers, MCP server, and poller all import from `graph.py`. Nothing else touches the database directly.
 
 **Project structure**
 
-```
-reed/
-├── src/reed/                   ← core Python package
-│   ├── main.py                 ← FastAPI app factory, lifespan (starts poller + MCP)
-│   ├── config.py               ← Settings (pydantic-settings, env vars)
-│   ├── graph.py                ← ALL Kuzu interactions — the only file that touches the DB
-│   │                             Includes schema DDL, _SCHEMA_VERSION, _migrate()
-│   ├── poller.py               ← Async feed poller (background worker)
-│   ├── mcp_server.py           ← FastMCP server and tool definitions
-│   ├── discovery.py            ← Feed URL auto-discovery (website → feed URL)
-│   ├── reader.py                ← Reader mode extraction (trafilatura)
-│   ├── text.py                 ← Text utilities (word count, truncation)
-│   ├── topics.py                ← YAKE topic extraction and SIMILAR_TO/RELATED_TO computation
-│   ├── opml.py                  ← OPML parse and serialise
-│   ├── http.py                  ← Shared HTTP client with SSRF guard
-│   └── cli.py                   ← `reed serve` CLI entry point
-│
-├── src/reed/api/                ← FastAPI routers (one file per resource group)
-│   ├── feeds.py                 ← /api/v1/feeds
-│   ├── items.py                 ← /api/v1/items
-│   ├── tags.py                  ← /api/v1/tags
-│   ├── topics.py                ← /api/v1/topics
-│   ├── search.py                ← /api/v1/search
-│   ├── data.py                  ← /api/v1/data (export, backup, restore)
-│   ├── opml.py                  ← /api/v1/opml (import/export)
-│   ├── config.py                ← /api/v1/config (GET/PATCH)
-│   ├── deps.py                   ← FastAPI dependencies (API key auth)
-│   ├── schemas.py                ← Pydantic request/response models (shared)
-│   └── errors.py                 ← Exception handlers and error response builders
-│
-├── frontend/src/                 ← Vue 3 + Vite single-page application
-│   ├── App.vue                   ← Root component, router outlet
-│   ├── main.js                   ← App bootstrap
-│   ├── components/                ← UI components (FeedList, ItemList, ReadingPane, etc.)
-│   ├── stores/                    ← Pinia stores (feeds, items, ui state)
-│   ├── composables/                ← Shared Vue composition functions
-│   ├── lib/                        ← API client and utilities
-│   └── styles/                     ← CSS variables, themes
-│
-├── docs/
-│   ├── roadmap/
-│   │   ├── milestones.md          ← Full milestone definitions and dependency map
-│   │   └── open-decisions.md      ← Unresolved design questions + resolution log
-│   ├── superpowers/
-│   │   ├── plans/                 ← Per-session implementation plans (one file per milestone phase)
-│   │   └── specs/                 ← Implementation specs (written by /writing-plans)
-│   └── adr/                       ← Architecture Decision Records
-│
-├── tests/                         ← Pytest test suite
-├── data/                          ← Mounted volume — reed.kuzu lives here at runtime
-├── Dockerfile
-├── docker-compose.yml
-├── pyproject.toml
-└── ARCHITECTURE.md                ← Authoritative architecture reference
-```
+See `ARCHITECTURE.md` for the package layout (the authoritative reference).
 
 **Open decisions**
 
@@ -107,9 +46,11 @@ Two specific overrides worth naming: this file defines repo-specific model routi
 
 ### Commands
 
+- **Code navigation (optional local Graphify).** If `graphify-out/graph.json` exists locally and `graphify` is installed, prefer Graphify CLI lookups before broad grep or multi-file reads (`graphify explain "<Symbol>"`, `graphify affected "<Symbol>"`, `graphify callers "<Symbol>"`, `graphify chain "<From>" "<To>"`, `graphify def "<Symbol>"`, `graphify query "<question>"`). Local git hooks refresh the code-only AST graph on commit and checkout; refresh manually with `GRAPHIFY_BACKEND=none graphify update .` if stale. Skip silently when Graphify is absent.
+
 - **Superpowers methodology — mandatory for all new features or significant changes.** The `superpowers@claude-plugins-official` plugin is installed; do not skip any hard gate without explicit instruction from the maintainer.
   1. `/brainstorming` — before any implementation. No code until a design is presented and approved. Run the adversarial review workflow (below) on the output before seeking the maintainer's approval.
-  2. `/writing-plans` — immediately after brainstorming approval. Implementation plan written to `docs/superpowers/specs/` before coding begins. Note: `docs/superpowers/` is gitignored — specs live on disk for reference during implementation but are not committed to git.
+  2. `/writing-plans` — immediately after brainstorming approval. Implementation plan written to `docs/superpowers/plans/` before coding begins. Note: `docs/superpowers/` is gitignored — plans and specs live on disk for reference during implementation but are not committed to git.
   3. `/test-driven-development` — mandatory for all implementation. No production code without a failing test first. Delete code written before tests and start over — no exceptions.
   4. `/verification-before-completion` — before marking any task done. All tests pass, output is clean, behaviour matches the spec.
   5. `/finishing-a-development-branch` — before raising a PR.
@@ -120,7 +61,7 @@ Two specific overrides worth naming: this file defines repo-specific model routi
 
 - **After implementing any feature or fix:**
   - Run `/simplify` if the new code has obvious duplication, verbosity, or abstraction opportunities.
-  - Run `/verify` to confirm the expected behaviour in a live context (not just that tests pass).
+  - Run `/run` to confirm the expected behaviour in the live app (not just that tests pass).
 
 - **Before any PR:**
   - Run `/code-review` on the branch diff — mandatory for every PR. Run manually by the maintainer on the strongest available model tier.
@@ -132,7 +73,7 @@ Two specific overrides worth naming: this file defines repo-specific model routi
 
   Run:
   ```bash
-  agy --model "Gemini 3.1 Pro (High)" --dangerously-skip-permissions --print-timeout 10m -p "<prompt>"
+  agy --model "<top Gemini (High), from agy models>" --dangerously-skip-permissions --print-timeout 10m -p "<prompt>"
   ```
   Construct the prompt with: brief project context (Reed is a self-hosted RSS reader; the component under review), the full Claude output (proposal or findings), and the instruction "You are an adversarial reviewer. Identify gaps, risks, missed cases, or alternative perspectives. What did Claude miss or get wrong?"
 
