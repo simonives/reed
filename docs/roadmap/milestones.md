@@ -275,16 +275,14 @@ Public release. Reed is ready for users who are not Simon.
 
 ### Scope
 
-**Distribution**
-- Docker image built, tagged, and published to GHCR (`ghcr.io/simonives/reed:1.0.0` and `:latest`)
-- `docker-compose.yml` at repository root tested on clean machine
-- `pipx install reed` working (pending PyPI name availability — see open items)
-- Source tarball included in GitHub Release
+**Distribution (GitHub-only for v1.0.0)**
+- Source repository and GitHub Release with built wheel/sdist (`dist/*`) and source tarball
+- `uv sync --frozen && uv run --frozen reed serve` verified on a clean machine
+- `Dockerfile` and `docker-compose.yml` retained in the repo for optional local container builds (automated GHCR publishing retired for v1.0.0)
+- PyPI (`reed-rss`) deferred to post-v1.0.0 distribution roadmap
 
 **SBOM**
-- Application SBOM generated via `cyclonedx-bom` and attached to GitHub Release
-- Container SBOM generated via Syft and attached to GitHub Release
-- Both in CycloneDX JSON format
+- Runtime-only application SBOM generated in CycloneDX JSON format from `uv export --frozen --no-dev`, uploaded as a workflow artifact on dry runs and attached to every GitHub Release
 
 **Documentation**
 - `README.md` complete with quickstart, configuration reference, and links to docs
@@ -317,6 +315,7 @@ Additional distribution channels to be added after v1.0.0. None are blockers for
 
 | Channel | Platform | Notes |
 |---|---|---|
+| PyPI (`reed-rss`) | Cross-platform | Deferred from v1.0.0; revisit after v1.0.0 if external demand warrants it (`uv tool install reed-rss` / `pipx install reed-rss`; CLI remains `reed`). |
 | Homebrew tap | macOS + Linux | `brew install simonives/reed/reed`. Maintenance required per release. |
 | Winget | Windows | Microsoft native package manager. Submission to Winget manifest repo. |
 | Scoop | Windows | Developer-focused. Simpler to publish than Winget. |

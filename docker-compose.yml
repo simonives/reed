@@ -3,7 +3,8 @@
 
 services:
   reed:
-    image: ghcr.io/simonives/reed:latest
+    build: .
+    image: reed:local
     ports:
       - "8000:8000"
     volumes:
