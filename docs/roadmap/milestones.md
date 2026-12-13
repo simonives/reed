@@ -271,6 +271,8 @@ A complete reading session conducted via Claude Desktop — browsing unread item
 
 ## M7 — v1.0.0
 
+**Status:** Complete (released 2026-12-13, [v1.0.0](https://github.com/simonives/reed/releases/tag/v1.0.0), GitHub Milestone closed 8/8).
+
 Public release. Reed is ready for users who are not Simon.
 
 ### Scope
@@ -306,6 +308,25 @@ Split into two gates:
 ### Done means
 
 A stranger finds the repository, follows the README quickstart, and has Reed running and reading their feeds in under 5 minutes on a clean machine.
+
+---
+
+## M8 — v2.0.0: World-Class GUI (UI and UX)
+
+**Status:** Planned next major deliverable (tracked in [Milestone #11](https://github.com/simonives/reed/milestone/11) and epic issue [#386](https://github.com/simonives/reed/issues/386)). Not yet started; requires a dedicated `/brainstorming` design pass before implementation.
+
+Reed v1.0.0 delivers a complete headless, REST API, and 27-tool MCP foundation. v2.0.0 focuses on elevating the web GUI into a world-class, keyboard-first, accessible reading and graph-exploration interface.
+
+### Scope (initial direction, to be refined in `/brainstorming`)
+
+- **Visual craft and simplicity:** Evolve from the functional M2 baseline into a calm, refined reading experience (building on the Stage 1 Material Design 3 Papyrus/Nile foundation from PR #281).
+- **Graph-native UI surfaces:** Expose Reed's graph features (related/similar items, topic clusters, timelines, author browsing, path-finding, starred-adjacent discovery) directly in the web interface (#291).
+- **Accessibility baseline:** Strict WCAG 2.2 Level AA compliance across themes, contrast ratios, focus states, and keyboard flows (#284, #285).
+- **Reading and navigation polish:** Resolve existing UI/UX defects and interaction friction (#282, #283, #289, #292 to #297).
+
+### Done means
+
+Using Reed directly in the browser feels as polished, fast, and compelling as its headless MCP workflow, with graph discovery first-class in the UI and full WCAG 2.2 Level AA compliance across light and dark themes.
 
 ---
 
