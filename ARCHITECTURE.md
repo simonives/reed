@@ -24,8 +24,8 @@
 | REST framework | FastAPI | Automatic OpenAPI/Swagger docs; async-native; Pydantic validation |
 | MCP server | FastMCP | Python-native; minimal boilerplate; matches the application language |
 | Web UI | Vue 3 + Vite | Three-pane layout and keyboard shortcuts require client-side reactive state; Vue 3 Composition API is natural for Python developers; best-documented FastAPI pairing |
-| Packaging | Docker Compose + GitHub source | Docker is the self-hosting standard for this audience; source available for contributors and alternative deployments |
-| Container registry | GitHub Container Registry (GHCR) | Co-located with source; free for public images |
+| Packaging | GitHub Releases + `uv` / Python source (with optional `Dockerfile`) | GitHub is the single v1.0.0 distribution channel; `uv` provides fast, lockfile-pinned installs on Linux and macOS, while `Dockerfile` and `docker-compose.yml` remain available for local container builds |
+| Container registry | None in v1.0.0 (build locally from `Dockerfile`) | Keeps release operations simple for v1.0.0; PyPI and registry publishing can be revisited post-v1.0.0 |
 | Auth | API key (single-user) | Single-user context makes OAuth unnecessary; a static key in environment config is sufficient |
 
 ---
@@ -132,34 +132,29 @@ A Vue 3 single-page application built with Vite, served as static files from the
 
 ## Self-hosting model
 
-### Docker Compose (primary)
-
-```yaml
-services:
-  reed:
-    image: ghcr.io/simonives/reed:latest
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./data:/data
-    environment:
-      REED_API_KEY: "your-key-here"
-      REED_DATA_PATH: "/data/reed.kuzu"
-      REED_POLL_DEFAULT_INTERVAL: "60"
-```
-
-`docker-compose up` is the complete deployment. The Kuzu database file lives in the mounted `./data` volume and persists across container restarts and upgrades.
-
-### From source
+### From source with `uv` (primary)
 
 ```bash
 git clone https://github.com/simonives/reed
 cd reed
-pip install -e .
-reed serve
+uv sync --frozen
+cp .env.example .env   # set REED_API_KEY and REED_DATA_PATH
+uv run --frozen reed serve
 ```
 
-No external services required. Kuzu is an embedded dependency — it installs with the Python package.
+No external services required. Kuzu is an embedded dependency that installs with the Python package; `uv.lock` pins the exact runtime dependency graph.
+
+### Docker Compose (optional local build)
+
+```bash
+git clone https://github.com/simonives/reed
+cd reed
+docker build -t reed:local .
+cp .env.example .env   # set REED_API_KEY
+docker compose up
+```
+
+The Kuzu database file lives in the mounted `./data` volume and persists across container restarts and upgrades. Pre-built registry images are not published for v1.0.0; build locally from the included `Dockerfile`.
 
 ### One-click cloud targets
 

@@ -37,44 +37,47 @@ Public beta, pre-1.0.0. Milestones M0 through M6 are complete: foundation, walki
 - **FastAPI** — REST API and OpenAPI documentation
 - **FastMCP** — MCP server
 - **Vue 3 + Vite** — web UI (three-pane reader, keyboard-first)
-- **Docker Compose** — primary distribution and deployment
+- **GitHub Releases + `uv`** — primary distribution and lockfile-pinned deployment (optional local `Dockerfile` included)
 
 ## Self-hosting
 
-Reed is not yet published as a versioned release — the Docker image on GHCR and the PyPI package land with v1.0.0. Until then, run it from source:
+Reed v1.0.0 is distributed directly via GitHub (source repository and GitHub Releases with built packages and CycloneDX SBOM). Run it with `uv`:
 
 ```bash
 git clone https://github.com/simonives/reed
 cd reed
-pip install -e .
-reed serve
+uv sync --frozen
+cp .env.example .env   # add your REED_API_KEY
+uv run --frozen reed serve
 ```
 
-Or build the Docker image locally (matching the tag `docker-compose.yml` expects, so `docker compose up` picks it up without edits):
+Or build the container image locally from the included `Dockerfile`:
 
 ```bash
 git clone https://github.com/simonives/reed
 cd reed
-docker build -t ghcr.io/simonives/reed:latest .
+docker build -t reed:local .
 cp .env.example .env   # add your REED_API_KEY
 docker compose up
 ```
 
-Either way, set a real `REED_API_KEY` before starting — see [`.env.example`](.env.example) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup.
+Either way, set a real `REED_API_KEY` before starting; see [`.env.example`](.env.example) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup.
 
 ## Roadmap to v1.0.0
 
 What's left before the beta label comes off:
 
-- **Website:** a live project site with quickstart and installation instructions, served via GitHub Pages.
-- **Distribution polish:** the release pipeline is built and dry-run verified, but no real `v1.0.0` tag has been pushed yet.
-- **Public-hosting auth review:** the current single-static-API-key auth model was designed for a LAN-bound, self-hosted deployment. Before v1.0.0 formally endorses public cloud hosting (Railway, Render, Fly.io), that model needs a dedicated review, tracked as its own GitHub issue.
+- **Website:** live at [simonives.github.io/reed](https://simonives.github.io/reed/).
+- **Release pipeline:** hardened for GitHub-only distribution (least-privilege jobs, SHA-pinned Actions, tag/version verification, and runtime-only CycloneDX SBOM).
+- **Auth review:** finalise fail-closed self-hosted auth (retiring one-click public cloud hosting from v1.0.0), tracked as `#242`.
 
 Track live progress in [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) and the repository's Issues and Milestones.
 
 ## Roadmap after v1.0.0
 
 Ideas already scoped for consideration after the initial release. None are commitments yet.
+
+- **PyPI distribution (`reed-rss`):** revisit publishing to PyPI after v1.0.0 if external demand warrants it.
 
 - **User-maintained watch lists:** a standing set of topics or descriptions of interest that flags new incoming items matching those concerns, independent of which feed or topic-extraction path they arrived through.
 - **Saved graph traversal views:** named, reusable graph queries beyond the current ad hoc traversal tools.
