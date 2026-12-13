@@ -51,6 +51,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     global _graph, _poller, _poller_task
     settings = get_settings()
 
+    if not settings.api_key.strip():
+        if not settings.allow_insecure_no_auth:
+            raise RuntimeError(
+                "REED_API_KEY must be set before starting Reed. "
+                "For local development without auth, set REED_ALLOW_INSECURE_NO_AUTH=true."
+            )
+        logger.warning(
+            "Starting Reed with authentication DISABLED (REED_ALLOW_INSECURE_NO_AUTH=true). "
+            "Do not expose this instance outside a trusted local network."
+        )
+
     _graph = GraphService(
         settings.data_path,
         buffer_pool_mb=settings.kuzu_buffer_pool_mb,

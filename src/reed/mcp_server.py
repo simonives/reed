@@ -35,7 +35,15 @@ class ApiKeyMiddleware:
             await self.app(scope, receive, send)
             return
         settings = get_settings()
-        if settings.api_key:
+        if not settings.api_key.strip():
+            if not settings.allow_insecure_no_auth:
+                response = JSONResponse(
+                    {"error": "Server misconfigured: REED_API_KEY is not set"},
+                    status_code=503,
+                )
+                await response(scope, receive, send)
+                return
+        else:
             headers = dict(scope["headers"])
             key = headers.get(b"x-api-key", b"").decode()
             if not secrets.compare_digest(key, settings.api_key):

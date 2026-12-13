@@ -61,7 +61,7 @@ cp .env.example .env   # add your REED_API_KEY
 docker compose up
 ```
 
-Either way, set a real `REED_API_KEY` before starting; see [`.env.example`](.env.example) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup.
+Either way, `REED_API_KEY` is required on startup (Reed fails closed if it is unset or blank; local development without auth requires explicitly setting `REED_ALLOW_INSECURE_NO_AUTH=true`). Reed v1.0.0 targets single-user self-hosting on a LAN, private overlay (such as Tailscale), or behind your own TLS reverse proxy. See [`.env.example`](.env.example) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for local development setup.
 
 ## Roadmap to v1.0.0
 
@@ -69,7 +69,7 @@ What's left before the beta label comes off:
 
 - **Website:** live at [simonives.github.io/reed](https://simonives.github.io/reed/).
 - **Release pipeline:** hardened for GitHub-only distribution (least-privilege jobs, SHA-pinned Actions, tag/version verification, and runtime-only CycloneDX SBOM).
-- **Auth review:** finalise fail-closed self-hosted auth (retiring one-click public cloud hosting from v1.0.0), tracked as `#242`.
+- **Self-hosted auth:** fail-closed `REED_API_KEY` enforcement on startup and per-request, with explicit `REED_ALLOW_INSECURE_NO_AUTH=true` opt-in for local dev (one-click public cloud targets retired from v1.0.0).
 
 Track live progress in [`docs/roadmap/milestones.md`](docs/roadmap/milestones.md) and the repository's Issues and Milestones.
 
