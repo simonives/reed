@@ -24,6 +24,12 @@ See `ARCHITECTURE.md` for the package layout (the authoritative reference).
 
 The live list of unresolved design questions is at `docs/roadmap/open-decisions.md`. Check it before starting work on M5 (share targets, API completion) or M6 (MCP server). The resolved decisions log is in the same file.
 
+**Workflow docs & UI mockups**
+
+- Product principles and decision rubric: `docs/PRODUCT.md`.
+- Design principles, accessibility bar, and Google Stitch mockup workflow (**local sessions only**: AGY CLI, Antigravity Desktop, Claude Code CLI, Claude Desktop; treat Stitch output as references, not drop-in production code): `docs/DESIGN.md` (linking `docs/design/`).
+- Verification checklist (Python backend + Vue/Vite frontend + standalone Playwright rule): `.claude/skills/verify/SKILL.md`.
+
 ## Precedence
 
 This file is authoritative for all work in this repo — no parent CLAUDE.md exists inside it. Global `~/.claude/CLAUDE.md` DOCTRINE and preferences apply where not overridden here; this file overrides the global defaults on repo-specific technical and process matters regardless of recency.
