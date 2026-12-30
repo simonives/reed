@@ -64,3 +64,11 @@ docs/design/reference-not-committed/
 
 # Brainstorming visual-companion mockups, local scratch only, never committed
 .superpowers/
+
+# Local runtime & tooling artefacts (keep .claude/skills/verify/SKILL.md tracked)
+.playwright/
+.playwright-cli/
+.vite/
+.claude/settings.local.json
+.claude/worktrees/
+.claude/skills/playwright-cli/
